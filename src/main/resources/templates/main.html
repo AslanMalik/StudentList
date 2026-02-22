@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th = "http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <div th:insert="links.html"></div>
+</head>
+<body>
+<div class = "container mt-3">
+<div th:insert="nav.html"></div>
+
+
+
+<div class="row">
+        <div class ="col-12">
+            <table class = "table table-striped">
+                <thead>
+                    <th>ID</th>
+                    <th>NAME</th>
+                    <th>SURNAME</th>
+                    <th>EXAM</th>
+                    <th>MARK</th>
+                </thead>
+
+                <tbody>
+                    <tr th:each="st :${stud}">
+                        <td th:style="${st.exam < 50}? 'color:red;' : 'color:black'">
+                            <span th:text="${st.id}"> </span>
+                        </td>
+                        <td th:style="${st.exam < 50}? 'color:red;' : 'color:black'">
+                            <span th:text="${st.name}"> </span>
+                        </td>
+                        <td th:style="${st.exam < 50}? 'color:red;' : 'color:black'">
+                            <span th:text="${st.surname}"> </span>
+                        </td>
+                        <td th:style="${st.exam < 50}? 'color:red;' : 'color:black'">
+                            <span th:text="${st.exam}"> </span>
+                        </td>
+                        <td th:style="${st.exam < 50}? 'color:red;' : 'color:black'">
+                            <span th:text="${st.mark}"> </span>
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>
